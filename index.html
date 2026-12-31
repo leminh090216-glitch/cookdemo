@@ -57,11 +57,19 @@
 <div id="overlay" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
 
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
-<script src="data.js"></script>
-<script src="art.js"></script>
-<script src="game.js"></script>
-<script src="render.js"></script>
-<script src="net.js"></script>
-<script src="main.js"></script>
+<script>
+// Nạp lần lượt các file code. Tìm trong thư mục js/ trước, không có thì tìm ở ngoài cùng.
+(function load(names, folders) {
+  if (!names.length) return;
+  const s = document.createElement('script');
+  s.src = folders[0] + names[0] + '.js';
+  s.onload = () => load(names.slice(1), folders);
+  s.onerror = () => {
+    if (folders.length > 1) load(names, folders.slice(1));
+    else document.getElementById('home-msg').textContent = 'Thiếu file ' + names[0] + '.js, game chưa chạy được.';
+  };
+  document.body.append(s);
+})(['data', 'art', 'game', 'render', 'net', 'main'], ['js/', '']);
+</script>
 </body>
 </html>
