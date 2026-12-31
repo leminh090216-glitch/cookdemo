@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game nấu ăn (bản thô)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MÀN 1: MÀN CHÍNH -->
+<main id="screen-home" class="screen">
+  <h1>Game nấu ăn</h1>
+  <p class="sub">Tên tạm, bản dựng thô</p>
+  <button id="btn-create" class="primary">Tạo phòng online</button>
+  <form id="join-form" class="join">
+    <input id="join-code" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Mã phòng" aria-label="Mã phòng">
+    <button id="btn-join">Vào phòng</button>
+  </form>
+  <p id="home-msg" aria-live="polite"></p>
+  <p class="sub">Chơi trên một máy</p>
+  <div class="row">
+    <button data-players="1">1 người</button>
+    <button data-players="2">2 người</button>
+  </div>
+  <button id="btn-help">Cách chơi</button>
+</main>
+
+<!-- MÀN 2: CHỌN MAP -->
+<main id="screen-maps" class="screen" hidden>
+  <h1>Chọn map</h1>
+  <section id="room" hidden>
+    <div>Mã phòng: <b id="room-code"></b></div>
+    <ul id="room-players"></ul>
+    <p id="room-note" aria-live="polite"></p>
+    <button id="btn-copy">Copy lời mời</button>
+  </section>
+  <div id="map-list"></div>
+  <div class="row">
+    <button id="btn-maps-back">Quay lại</button>
+    <button id="btn-unlock">Mở hết map (dev)</button>
+  </div>
+</main>
+
+<!-- MÀN 3: MÀN CHƠI -->
+<main id="screen-play" class="screen" hidden>
+  <header id="hud">
+    <div class="stat"><span>Thời gian</span><b id="hud-time"></b></div>
+    <div id="orders"></div>
+    <div class="stat"><span>Điểm</span><b id="hud-score"></b></div>
+    <button id="btn-pause">Dừng</button>
+  </header>
+  <canvas id="canvas"></canvas>
+  <footer id="keys"></footer>
+</main>
+
+<div id="overlay" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
+
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script src="render.js"></script>
+<script src="net.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
