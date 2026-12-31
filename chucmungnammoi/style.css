@@ -1,0 +1,54 @@
+/* Giao diện greybox: cố ý đơn giản để thay art sau */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #2b2d31; color: #f1f1f1; font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 40px; }
+button { font: inherit; color: inherit; background: #45484f; border: 2px solid #6b6f78; border-radius: 6px; padding: 10px 20px; cursor: pointer; }
+button:hover:not(:disabled) { background: #565a63; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary, .choice.on { background: #e8e8e8; border-color: #e8e8e8; color: #1d1e21; }
+button.primary:hover { background: #fff; }
+
+.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 20px; }
+.sub { color: #b9bcc4; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+#screen-home > button { width: 220px; }
+
+#map-list { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+.map-card { width: 270px; text-align: left; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.map-card canvas { width: 100%; display: block; }
+.map-card strong { font-size: 19px; }
+.map-card small { font-size: 14px; color: #cfd1d7; }
+
+#screen-play { justify-content: flex-start; gap: 8px; padding: 10px; }
+#hud { width: 100%; max-width: 1200px; height: 104px; display: flex; gap: 14px; align-items: center; }
+.stat { width: 82px; flex: none; }
+.stat span { display: block; font-size: 13px; color: #b9bcc4; }
+.stat b { font-size: 26px; font-variant-numeric: tabular-nums; }
+#orders { flex: 1; min-width: 0; height: 100%; display: flex; gap: 8px; overflow: hidden; }
+.order { width: 170px; background: #f1f1f1; color: #1d1e21; border-radius: 4px; padding: 6px 8px; font-size: 13px; line-height: 1.3; display: flex; flex-direction: column; }
+.order strong { font-size: 15px; }
+.order .bar { height: 7px; background: #c4c6cc; margin-top: auto; }
+.order .bar i { display: block; height: 100%; background: #3c8d50; }
+.order.late .bar i { background: #c8372d; }
+#canvas { width: min(100%, calc((100vh - 176px) * 15 / 9)); aspect-ratio: 15 / 9; display: block; }
+#keys { font-size: 14px; color: #cfd1d7; text-align: center; }
+
+#overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+#dialog { background: #34363c; border: 2px solid #6b6f78; border-radius: 8px; padding: 26px; max-width: 580px; max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+#dialog .row { justify-content: flex-start; }
+#dialog ol { margin: 0; padding-left: 22px; }
+#dialog .stars { font-size: 44px; line-height: 1; letter-spacing: 6px; }
+
+/* Online */
+.join { display: flex; gap: 8px; }
+.join input { width: 130px; font: inherit; color: #1d1e21; background: #f1f1f1; border: 2px solid #6b6f78; border-radius: 6px; padding: 10px; }
+.join input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#home-msg { min-height: 1.45em; text-align: center; }
+#room { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#room-code { font-size: 34px; letter-spacing: 4px; margin-left: 8px; vertical-align: middle; font-variant-numeric: tabular-nums; user-select: all; }
+#room-players { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+#room-players li { width: 100px; text-align: center; padding: 6px 0; border-radius: 4px; border: 2px solid transparent; }
+#room-players li.empty { border: 2px dashed #6b6f78; color: #b9bcc4; }
